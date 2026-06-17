@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* ============================================
+   DOSSIER — monochrome editorial design system
+   ============================================ */
+
+:root {
+  --ink: #2b2410;
+  --paper: #fffdf6;
+  --paper-dim: #faf4e3;
+  --line: rgba(166, 124, 0, 0.22);
+  --line-strong: rgba(166, 124, 0, 0.5);
+  --muted: #8a7a4a;
+  --card: #fffefb;
+  --invert-ink: #fffdf6;
+  --gold: #a87c1f;
+  --gold-soft: #c9a13f;
+  --gold-deep: #7a5a12;
+}
+
+.light {
+  --ink: #2b2410;
+  --paper: #fffdf6;
+  --paper-dim: #faf4e3;
+  --line: rgba(166, 124, 0, 0.22);
+  --line-strong: rgba(166, 124, 0, 0.5);
+  --muted: #8a7a4a;
+  --card: #fffefb;
+  --invert-ink: #fffdf6;
+  --gold: #a87c1f;
+  --gold-soft: #c9a13f;
+  --gold-deep: #7a5a12;
+}
+
+.dark-mode {
+  --ink: #f6ecc8;
+  --paper: #1c1607;
+  --paper-dim: #241b0a;
+  --line: rgba(212, 175, 90, 0.22);
+  --line-strong: rgba(212, 175, 90, 0.5);
+  --muted: #b89c5e;
+  --card: #221a09;
+  --invert-ink: #1c1607;
+  --gold: #d4af5a;
+  --gold-soft: #e8cc86;
+  --gold-deep: #b08a2e;
+}
+
+* {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'EB Garamond', 'Cormorant Garamond', serif;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.06em;
+}
+
+/* Elegant small-caps metadata style (replaces uppercase mono tracking) */
+.eyebrow {
+  font-family: 'EB Garamond', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* Fine paper-grain texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+.dark-mode body::before {
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+/* Hairline divider */
+.hr {
+  height: 1px;
+  background: var(--line);
+}
+
+.hr-strong {
+  height: 1px;
+  background: var(--line-strong);
+}
+
+/* Eyebrow / index label */
+.index-label {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* Outline text (gold stroke only) for display headers */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--gold);
+  text-stroke: 1.5px var(--gold);
+}
+
+/* Gold gradient text for accent words */
+.gold-text {
+  background: linear-gradient(120deg, var(--gold-deep) 0%, var(--gold-soft) 50%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Invert block (ink panel with gold text) */
+.panel-invert {
+  background: var(--ink);
+  color: var(--gold-soft);
+}
+
+.dark-mode .panel-invert {
+  background: var(--gold-soft);
+  color: var(--paper);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.dark-mode .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+/* Underline-reveal link */
+.link-reveal {
+  position: relative;
+  text-decoration: none;
+}
+.link-reveal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.link-reveal:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes blink-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.caret {
+  animation: blink-caret 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
